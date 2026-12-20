@@ -1,0 +1,39 @@
+name: Update cask
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: cask
+        name: Read the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 scripts/update.py)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Commit locally
+        if: steps.cask.outputs.version != ''
+        env:
+          VERSION: ${{ steps.cask.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "glyvox $VERSION" Casks/glyvox.rb
+      - name: Install and check it
+        if: steps.cask.outputs.version != ''
+        run: scripts/verify.sh
+      - name: Publish
+        if: steps.cask.outputs.version != ''
+        run: git push origin HEAD:main
