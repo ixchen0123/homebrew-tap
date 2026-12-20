@@ -17,8 +17,8 @@ cask "glyvox" do
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  app "Glyvox.app"
-  binary "#{appdir}/Glyvox.app/Contents/Helpers/glyvox"
+  app "glyvox.app"
+  binary "#{appdir}/glyvox.app/Contents/Helpers/glyvox"
 
   uninstall quit: "com.ixchen.glyvox"
 

@@ -13,7 +13,7 @@ brew install --cask "$cask"
 brew style "$cask"
 brew audit --cask --strict --online "$cask"
 
-app=/Applications/Glyvox.app
+app=/Applications/glyvox.app
 codesign --verify --deep --strict "$app"
 codesign -dv "$app" 2>&1 | grep -x "TeamIdentifier=6U3BKTAQKF"
 spctl --assess --type execute --verbose "$app"
