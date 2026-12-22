@@ -1,6 +1,6 @@
 cask "glyvox" do
-  version "0.33.4,846"
-  sha256 "376aacf2ed05117129ad9644748ac1d079e8098ffb2ceec54fa14443e1bbb69a"
+  version "0.34.0,863"
+  sha256 "2820e955796c0173bf29ae9a4fc33114ac7e803188cfeda3a4f1fa049071dd1c"
 
   url "https://github.com/ixchen0123/glyvox/releases/download/v#{version.csv.first}-build.#{version.csv.second}/Glyvox-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "Glyvox"
